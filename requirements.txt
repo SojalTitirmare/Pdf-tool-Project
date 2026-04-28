@@ -1,0 +1,5 @@
+Django>=4.2
+pdf2docx
+PyPDF2
+pikepdf
+pdf2pptx

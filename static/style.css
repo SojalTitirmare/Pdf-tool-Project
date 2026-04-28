@@ -1,0 +1,221 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: #ffffff; /* set page background to white */
+  color: #111; /* ensure default text is visible on white */
+  min-height:100vh;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 30px;
+  background: linear-gradient(135deg,#c62828,#ff4b2b); /* red navbar */
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.logo {
+  font-size:28px;
+  color:#fff; /* logo text on red navbar */
+  font-weight:700;
+  display:flex;
+  align-items:center;
+}
+
+.logo i{
+  margin-right:10px;
+}
+
+.nav-links a{
+  margin-left:20px;
+  color:#fff; /* links on red navbar */
+  text-decoration:none;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffdede; /* subtle hover */
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.container{
+  max-width:1200px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.section-title{
+  text-align:center;
+  color:#111; /* darker section title on white */
+  font-size:28px;
+  margin-bottom:25px;
+}
+
+/* ---------- GRID ---------- */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap:25px;
+}
+
+/* ---------- CARD ---------- */
+.card {
+  background:rgba(255,255,255,0.95);
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+  transition:.4s;
+  text-align:center;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 30px 60px rgba(0,0,0,0.25);
+}
+
+/* ---------- CARD HEADING ---------- */
+.card h2 {
+  font-size:22px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+}
+
+.convert-card h2 { color:#ff416c; }
+.ppt-card h2 { color:#ff8c00; }
+.compress-card h2 { color:#28a745; }
+.rotate-card h2 { color:#ffb400; }
+
+.card p{
+  color:#444;
+  margin-bottom:15px;
+}
+
+/* ---------- INPUTS ---------- */
+.upload-box{
+  border:2px dotted #ccc; /* restored dotted border */
+  padding:18px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:border-color .2s ease, box-shadow .25s ease, background .25s ease, transform .15s ease;
+  background:#fafafa; /* subtle background */
+  box-shadow:0 2px 6px rgba(0,0,0,0.03);
+}
+
+.upload-box:hover{
+  border-color:#ff416c; /* pink accent on hover */
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  background:#fff5f8;
+  transform:translateY(-3px);
+}
+
+input[type=file]{
+  width:100%;
+  margin-top:8px;
+  background:transparent;
+  color:inherit;
+}
+
+/* Modern browsers: style the native choose button */
+input[type=file]::file-selector-button{
+  padding:16px 28px; /* bigger */
+  margin-right:10px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#1e90ff,#0077ff); /* blue gradient */
+  color:#fff;
+  font-weight:400; /* normal weight - not bold */
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(30,144,255,0.18);
+  transition:transform .18s ease, filter .15s ease, box-shadow .18s ease;
+}
+
+/* WebKit fallback */
+input[type=file]::-webkit-file-upload-button{
+  padding:16px 28px; /* bigger */
+  margin-right:10px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#1e90ff,#0077ff); /* blue gradient */
+  color:#fff;
+  font-weight:400; /* normal weight - not bold */
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(30,144,255,0.18);
+  transition:transform .18s ease, filter .15s ease, box-shadow .18s ease;
+}
+
+input[type=file]::file-selector-button:hover,
+input[type=file]::-webkit-file-upload-button:hover{
+  transform:translateY(-3px) scale(1.06);
+  filter:brightness(.88);
+  box-shadow:0 10px 26px rgba(30,144,255,0.22);
+}
+
+select{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+/* ---------- BUTTON ---------- */
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  font-size:17px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:14px;
+  color:#fff;
+  transition:.3s;
+}
+
+.convert-card button{
+  background:linear-gradient(135deg,#ff416c,#ff4b2b);
+}
+.ppt-card button{
+  background:linear-gradient(135deg,#ff9f00,#ff7a00);
+}
+.compress-card button{
+  background:linear-gradient(135deg,#28a745,#1db954); /* green gradient */
+}
+.rotate-card button{
+  background:linear-gradient(135deg,#ffb400,#ff9500);
+}
+
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  text-align:center;
+  margin:40px 0;
+  color:#666; /* muted footer on white */
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:768px){
+  .navbar{
+    flex-direction:column;
+    text-align:center;
+  }
+  .nav-links{
+    margin-top:10px;
+  }
+}

@@ -1,0 +1,100 @@
+{% extends "converter/base.html" %}
+{% block content %}
+
+<h2 class="section-title">Powerful PDF Tools</h2>
+
+<div class="grid">
+
+  <!-- Convert PDF to Word -->
+  <div class="card convert-card">
+    <h2><i class="fas fa-file-word"></i> Convert PDF → Word</h2>
+    <p>Upload PDF and instantly convert to editable Word file</p>
+
+    <form action="{% url 'converter:convert' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="upload-box">
+        <input type="file" name="file" accept="application/pdf" required>
+      </div>
+      <button type="submit">Convert</button>
+    </form>
+  </div>
+
+  <!-- Compress PDF -->
+  <div class="card compress-card">
+    <h2><i class="fas fa-compress"></i> Compress PDF</h2>
+    <p>Reduce file size without losing quality</p>
+
+    <form action="{% url 'converter:compress' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="upload-box">
+        <input type="file" name="file" accept="application/pdf" required>
+      </div>
+
+      <select name="quality">
+        <option value="screen">Screen (Small)</option>
+        <option value="ebook">eBook (Balanced)</option>
+        <option value="printer">Printer (High)</option>
+      </select>
+
+      <button type="submit">Compress</button>
+    </form>
+  </div>
+
+  <!-- Rotate PDF -->
+  <div class="card rotate-card">
+    <h2><i class="fas fa-sync"></i> Rotate PDF</h2>
+    <p>Fix upside-down or sideways PDFs easily</p>
+
+    <form action="{% url 'converter:rotate' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="upload-box">
+        <input type="file" name="file" accept="application/pdf" required>
+      </div>
+
+      <select name="rotation_angle">
+        <option value="90">Rotate 90°</option>
+        <option value="180">Rotate 180°</option>
+        <option value="270">Rotate 270°</option>
+      </select>
+
+      <button type="submit">Rotate</button>
+    </form>
+  </div>
+
+  <!-- PPT to PDF -->
+  <div class="card ppt-card">
+    <h2><i class="fas fa-file-powerpoint"></i> Convert PPT → PDF</h2>
+    <p>Upload PowerPoint and convert slides into PDF</p>
+
+    <form action="{% url 'converter:ppt_to_pdf' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="upload-box">
+        <input type="file" name="file" accept=".ppt,.pptx" required>
+      </div>
+
+      <button type="submit">Convert</button>
+    </form>
+  </div>
+
+  <!-- Excel to PDF -->
+  <div class="card excel-card">
+    <h2><i class="fas fa-file-excel"></i> Convert Excel → PDF</h2>
+    <p>Upload Excel file and convert sheets into PDF</p>
+
+    <form action="{% url 'converter:excel_to_pdf' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="upload-box">
+        <input type="file" name="file" accept=".xls,.xlsx" required>
+      </div>
+
+      <button type="submit">Convert</button>
+    </form>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 PDF Tool - Sojal Titirmare
+</footer>
+
+{% endblock %}
