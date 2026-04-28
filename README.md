@@ -10,3 +10,4 @@ Frontend: HTML, CSS, JavaScript
 Backend: FastAPI, Python  
 Database: MongoDB  
 Libraries: PyPDF2, pdf2docx, reportlab
+Framework : Django
