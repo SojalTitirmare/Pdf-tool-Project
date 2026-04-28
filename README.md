@@ -1,4 +1,4 @@
-# 📄 PDF Tool
+# 📄 PDF Toolbox
 A web application to upload, edit, convert, and rotate PDF files using FastAPI, MongoDB, and a simple frontend.
 - Upload PDF files
 - Edit PDFs (add/remove pages)
